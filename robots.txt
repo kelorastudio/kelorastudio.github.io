@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kelorastudio.github.io/sitemap.xml
