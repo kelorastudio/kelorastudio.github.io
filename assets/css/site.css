@@ -108,20 +108,19 @@ section.block { padding: 64px 0; }
 
 /* Legal pages */
 .page { padding: 48px 0 72px; }
-.page .wrap { max-width: 760px; }
+.page .wrap > * { max-width: 680px; }
 .page h1 { font-size: clamp(40px, 9vw, 56px); color: var(--navy); }
 .page h2 { font-size: 28px; color: var(--navy); margin: 36px 0 8px; }
 .page p, .page li { color: #2E3442; }
 .page .updated { color: var(--muted); font-size: 15px; margin-top: 10px; }
-.page a { color: #1F4F86; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.page a { color: #1F4F86; text-underline-offset: 3px; overflow-wrap: break-word; }
 .page ul { padding-left: 22px; }
 
 /* Footer */
 .foot { background: var(--navy-deep); color: var(--on-navy); padding: 40px 0 34px; font-size: 15px; }
-.foot nav ul { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.foot nav ul { list-style: none; padding: 0; margin: 0 0 18px -10px; display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .foot nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 10px; color: var(--cream); text-decoration: none; border-radius: 8px; }
 .foot nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.foot nav li:first-child a { padding-left: 0; }
 .foot p { margin: 6px 0; font-size: 14px; color: #C9CCD3; }
 
 @media (min-width: 768px) {
