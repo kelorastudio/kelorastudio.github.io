@@ -70,7 +70,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; m
 .pick .sheet { width: 100%; border-radius: 5px; box-shadow: 0 18px 36px rgba(10, 14, 22, .5); transform: rotate(-1.6deg); }
 .pick + .pick .sheet { transform: rotate(1.6deg); }
 .pick h2 { font-size: clamp(23px, 6.2vw, 32px); margin-top: 16px; }
-.pick .what { font-size: 14px; line-height: 1.45; color: var(--on-navy); margin: 6px 0 14px; flex: 1; }
+.pick .what { text-wrap: balance; font-size: 14px; line-height: 1.45; color: var(--on-navy); margin: 6px 0 14px; flex: 1; }
 .pick .btn-gold { flex-direction: column; gap: 0; min-height: 62px; line-height: 1.2; padding: 10px 8px; font-size: 16px; }
 .pick .btn-gold span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .pick .btn-gold small { font-weight: 400; font-size: 13px; }
@@ -98,6 +98,7 @@ section.block { padding: 64px 0; }
   border-top: 4px solid var(--gold); }
 .feature img { border-radius: 10px; }
 .feature h3 { font-size: 32px; color: var(--navy); }
+.aka { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
 .ticks { list-style: none; padding: 0; margin: 14px 0 24px; }
 .ticks li { position: relative; padding-left: 26px; margin: 8px 0; color: var(--muted); }
 .ticks li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
