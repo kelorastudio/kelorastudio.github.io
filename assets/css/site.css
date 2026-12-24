@@ -147,7 +147,6 @@ section.block { padding: 64px 0; }
   .hero-grid { grid-template-columns: .82fr 1.18fr; align-items: center; gap: 56px; }
   .picks { max-width: 580px; }
   .signs { grid-template-columns: repeat(12, 1fr); }
-  .cards { grid-template-columns: repeat(3, 1fr); }
   .feature { grid-template-columns: 380px 1fr; padding: 28px; gap: 52px; }
   .strip-img { height: auto; }
 }
