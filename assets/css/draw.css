@@ -1,0 +1,168 @@
+/* The two free readings. Each page takes the colors of its deck:
+   Rose Road = paper cream, rose and navy. Dusk to Dawn = night blue and gold. */
+
+.draw { --rose: #A8324C; --paper: #FBF5E6; --blush: #F8E1DC; --night: #0D1430; --moon: #FAF3DF; --amber: #E9C45C; --mist: #CDD3EA; }
+.draw h1, .draw h2, .draw h3, .draw b { font-variant-numeric: lining-nums; }
+.draw [hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- the table: title, cards, buttons ---- */
+.table { overflow: hidden; padding: 22px 0 34px; }
+.table h1 { font-size: clamp(33px, 8.8vw, 58px); }
+.table .lede { margin: 6px 0 0; color: inherit; text-wrap: balance; }
+.table .lede span { display: inline-block; }
+.rose .table { background: var(--blush); color: var(--navy); text-align: center; }
+
+/* --w: card width. draw.js rounds it to whole device pixels so that joined cards leave no hairline. */
+.rows { --w: min(240px, calc((100vw - 28px) / 3), max(110px, 41vh)); padding: 24px 0 22px; display: grid; gap: 10px; }
+.rows.nine { --w: min(172px, calc((100vw - 28px) / 3)); }
+.row { position: relative; height: calc(var(--w) * 1.5); }
+.cards3 { position: relative; display: flex; justify-content: center; height: 100%; }
+.slot { flex: none; position: relative; width: var(--w); height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; display: block;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; border-radius: 3px; }
+.slot img { width: 100%; height: 100%; max-width: none; }
+.slot:not(:last-child) img { width: calc(100% + 1px); } /* tucked under the next card, where both are the same color */
+.apart .slot { box-shadow: 0 10px 22px -8px rgba(80, 40, 30, .45); }
+.apart .slot img { width: 100%; border-radius: 4px; }
+.slot:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; z-index: 4; }
+.slot.picked { z-index: 3; transform: translateY(-9px); box-shadow: 0 0 0 3px var(--rose), 0 16px 26px -8px rgba(80, 40, 30, .55); }
+.slot.moving { z-index: 5; box-shadow: 0 16px 26px -8px rgba(80, 40, 30, .5); }
+.waiting .slot { animation: wait 1s ease-in-out infinite alternate; }
+@keyframes wait { to { opacity: .72; } }
+
+/* the road keeps going to both sides of the screen: the deck's own landscape, with nothing in it */
+.land { position: absolute; inset: 0; background: url("/assets/cards/rose-road/land.webp") 50% 0 / var(--w) 100% repeat-x; }
+.apart .land { visibility: hidden; }
+.shine { position: absolute; z-index: 6; inset: 0 auto 0 0; width: max(180px, 34%); pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(100deg, transparent 8%, rgba(255, 244, 205, .95) 46%, #fff 54%, transparent 92%); }
+
+.under { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.under > p, .under > .buy, .under > .asks { flex: 1 0 100%; }
+.phrase { font-family: var(--display); font-weight: 600; font-size: clamp(25px, 6.6vw, 40px); line-height: 1.08; margin: 0; text-wrap: balance; }
+.hint { margin: 0; font-size: 16px; font-weight: 700; color: var(--rose); }
+.asks { max-width: 640px; margin: 0 auto -8px; }
+.asks p { margin: 0; }
+.asks #sum { font-weight: 700; line-height: 1.4; margin-bottom: 4px; text-wrap: balance; }
+.asks #who { font-size: 15px; }
+.asks a { display: inline-flex; min-height: 48px; align-items: center; color: inherit; text-underline-offset: 4px; font-size: 16px; }
+.asks #ask { font-family: var(--display); font-weight: 600; font-size: clamp(23px, 6vw, 32px); line-height: 1.12; text-wrap: balance; }
+.draw .buy .btn, .draw .last .btn { flex-direction: column; gap: 0; }
+.draw .btn small { font-weight: 400; font-size: 13px; line-height: 1.25; }
+.draw .btn { border: 0; font-family: inherit; cursor: pointer; }
+.btn-rose { background: var(--rose); color: #fff; min-width: 210px; }
+.btn-rose:hover { background: #8E2840; }
+.btn-soft { background: #fff; color: var(--navy); min-height: 48px; font-size: 16px; padding: 10px 20px; box-shadow: inset 0 0 0 1.5px rgba(45, 55, 72, .32); }
+.btn-soft:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
+.btn-soft.btn-rose { background: var(--rose); color: #fff; box-shadow: none; }
+.btn[aria-busy="true"] { opacity: .7; cursor: default; }
+.sizes { display: inline-flex; margin: 0; padding: 4px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .62); }
+.sizes label { position: relative; display: inline-flex; min-height: 48px; font-size: 16px; cursor: pointer; }
+.sizes span { display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; }
+.sizes input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.sizes input:checked + span { background: var(--navy); color: var(--cream); font-weight: 700; }
+.sizes input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+.buy { margin: 0 0 10px; }
+.buy p { max-width: 560px; margin: 0 auto 12px; text-wrap: balance; font-size: 16px; line-height: 1.5; }
+.shot { flex: 1 0 100%; margin: 6px 0 0; }
+.shot img { width: 200px; margin: 0 auto 8px; border-radius: 6px; box-shadow: 0 12px 28px -10px rgba(10, 14, 22, .55); }
+.shot figcaption { font-size: 15px; }
+
+/* ---- what came up ---- */
+.reading { padding: 46px 0 10px; }
+.reading h2, .deck h2 { font-size: clamp(31px, 7.4vw, 46px); }
+.reading .intro { max-width: 60ch; margin: 10px 0 0; color: var(--muted); }
+.came { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 14px; }
+.came li { display: grid; grid-template-columns: 84px 1fr; gap: 0 16px; align-items: start; background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 0 rgba(45, 55, 72, .08), 0 14px 30px -24px rgba(45, 55, 72, .5); }
+.came img { width: 84px; height: auto; border-radius: 4px; grid-row: span 6; }
+.came .where { font-size: 14px; color: var(--rose); font-weight: 700; margin: 0; }
+.came h3 { font-size: 27px; color: var(--navy); }
+.came p { margin: 3px 0 0; font-size: 16px; line-height: 1.5; }
+.came .suit, .came .keys { color: var(--muted); }
+.came .keys { font-weight: 700; color: var(--navy); }
+.came .ask { font-family: var(--display); font-weight: 600; font-size: 23px; line-height: 1.18; color: var(--rose); margin-top: 9px; }
+.came .rowname { display: block; background: none; box-shadow: none; padding: 10px 0 0; font-weight: 700; color: var(--navy); }
+
+/* ---- the full list, plain HTML ---- */
+.deck { padding: 52px 0 20px; }
+.deck .intro { max-width: 64ch; margin: 12px 0 0; color: var(--muted); }
+.names { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); column-gap: 40px; }
+.names li { display: grid; grid-template-columns: 50px 1fr; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(45, 55, 72, .16); }
+.names li > b { font-family: var(--display); font-weight: 600; font-size: 29px; line-height: 1; color: var(--rose); }
+.names h3 { font-size: 24px; display: inline; margin-right: 8px; }
+.names p { margin: 2px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.names .suit { display: inline; font-size: 15px; }
+.last { padding: 40px 0 68px; }
+.last .feature { margin-top: 0; }
+.last .feature p { color: var(--muted); margin: 10px 0 20px; }
+.also { margin: 34px 0 0; }
+.also a { display: inline-flex; min-height: 48px; align-items: center; font-weight: 700; text-underline-offset: 4px; }
+
+/* ---- Dusk to Dawn ---- */
+.dusk { background: var(--night); color: var(--moon); }
+
+.dusk .top, .dusk .foot { background: #090E24; }
+.dusk .table { background: linear-gradient(#0D1430, #1B2A5A 58%, #4A3568 92%, #5C3C68); text-align: center; padding-bottom: 44px; }
+.pair { --w: min(214px, calc((100vw - 60px) / 2), max(130px, 36vh)); display: flex; justify-content: center; gap: 10px; padding: 26px 0 24px; cursor: pointer; }
+.pair .slot { height: calc(var(--w) * 1.7125); border-radius: calc(var(--w) * .043); }
+.pair .slot img, .pair .slot:not(:last-child) img { width: 100%; border-radius: inherit; box-shadow: 0 0 0 1px rgba(5, 8, 22, .8), 0 20px 22px -16px rgba(0, 0, 0, .8); }
+.pair.apart .slot { box-shadow: none; }
+.pair.done, .pair.done .slot { cursor: default; }
+.sentence { font-family: var(--display); font-weight: 600; font-size: clamp(33px, 9vw, 58px); line-height: 1.06; margin: 0; text-wrap: balance; }
+.sentence span { display: inline-block; white-space: pre; }
+.both { margin: 0 0 4px; font-size: 16px; color: var(--amber); }
+.dusk .btn-soft { background: rgba(255, 255, 255, .08); color: var(--moon); box-shadow: inset 0 0 0 1.5px rgba(205, 211, 234, .5); }
+.dusk .btn-soft:hover { box-shadow: inset 0 0 0 1.5px var(--amber); }
+.dusk .btn-gold { min-width: 210px; }
+.dusk .buy .btn { margin: 0 4px 12px; }
+.dusk .reading, .dusk .deck { background: var(--night); }
+.dusk h2, .dusk .names h3 { color: var(--moon); }
+.dusk .intro, .dusk .names p { color: var(--mist); }
+.dusk .came li { background: #18224A; box-shadow: none; }
+.dusk .came h3, .dusk .came .keys { color: var(--moon); }
+.dusk .came .keys { color: var(--amber); font-weight: 400; }
+.dusk .came .see { color: var(--mist); }
+.dusk .names li { border-color: rgba(205, 211, 234, .22); grid-template-columns: 72px 1fr; }
+.dusk .names li > b { color: var(--amber); font-size: 24px; }
+.dusk .also a { color: var(--amber); }
+.dusk .last { background: var(--night); }
+.dusk .last .cards { margin-top: 0; }
+.dusk .last .card { color: var(--ink); }
+.dusk .last .card h3 { color: var(--navy); }
+.dusk :focus-visible { outline-color: var(--amber); }
+
+@media (min-width: 768px) {
+  .table { padding: 34px 0 48px; }
+  .table .lede { font-size: 19px; }
+  .came { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .came li { grid-template-columns: 1fr; padding: 18px; gap: 0; }
+  .came img { display: none; }
+  .came .rowname { grid-column: 1 / -1; padding: 8px 0 0; }
+  .dusk .came { grid-template-columns: 1fr 1fr; }
+  .reading { padding-top: 64px; }
+}
+@media (min-width: 900px) {
+  .dusk .table { text-align: left; padding: 48px 0 60px; }
+  .dusk .table .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 52px; }
+  .dusk .pair { grid-row: 1 / 3; padding: 12px 8px; --w: min(240px, max(150px, 38vh)); }
+  .dusk .intro-copy { padding-top: 34px; }
+  .dusk .under { justify-content: flex-start; align-content: flex-start; padding-top: 22px; }
+  .dusk .buy p { margin-left: 0; text-wrap: wrap; }
+  .dusk .sentence { font-size: 52px; }
+  .dusk .buy .btn { margin: 0 12px 12px 0; }
+  .dusk .intro-copy.small h1 { font-size: 30px; color: var(--mist); }
+}
+/* a phone on its side: everything smaller, so the cards are in view */
+@media (max-height: 480px) and (min-width: 480px) {
+  .draw .top .wrap { min-height: 52px; padding-top: 2px; padding-bottom: 2px; }
+  .table { padding-top: 12px; }
+  .table h1 { font-size: 30px; }
+  .table .lede { font-size: 16px; margin-top: 2px; }
+  .rows, .pair { padding: 14px 0 16px; }
+  .pair { --w: 116px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waiting .slot { animation: none; }
+}
+.came > li { align-content: start; }
+.came .see, .came .ask { text-wrap: pretty; }

@@ -43,7 +43,7 @@
       <div class="picks">
         <article class="pick">
           <p class="eyebrow">Tarot</p>
-          <img class="sheet" src="/assets/img/sheet-page-1.webp" alt="Page 1 of the free tarot cheat sheet: all 22 Major Arcana from The Fool to The World, each with its card image and keywords" width="1063" height="1375" fetchpriority="high" decoding="async">
+          <img class="sheet" src="/assets/img/sheet-page-1.webp" srcset="/assets/img/sheet-page-1-600.webp 600w, /assets/img/sheet-page-1.webp 1063w" sizes="(min-width: 768px) 360px, 46vw" alt="Page 1 of the free tarot cheat sheet: all 22 Major Arcana from The Fool to The World, each with its card image and keywords" width="1063" height="1375" fetchpriority="high" decoding="async">
           <h2>22 Major Arcana</h2>
           <p class="what">Upright and reversed keywords, with each card pictured.</p>
           <a class="btn btn-gold" href="/downloads/kelora-major-arcana-cheat-sheet-US-Letter.pdf" download aria-label="Download free, US Letter PDF: tarot cheat sheet" data-goatcounter-click="download-tarot-us-letter">
@@ -52,7 +52,7 @@
         </article>
         <article class="pick">
           <p class="eyebrow">Zodiac</p>
-          <img class="sheet" src="/assets/img/sheet-zodiac.webp" alt="Page 1 of the free zodiac cheat sheet: the 12 signs in a grid by element and modality, with their dates" width="1063" height="1375" decoding="async">
+          <img class="sheet" src="/assets/img/sheet-zodiac.webp" srcset="/assets/img/sheet-zodiac-600.webp 600w, /assets/img/sheet-zodiac.webp 1063w" sizes="(min-width: 768px) 360px, 46vw" alt="Page 1 of the free zodiac cheat sheet: the 12 signs in a grid by element and modality, with their dates" width="1063" height="1375" decoding="async">
           <h2>12 Zodiac Signs</h2>
           <p class="what">Dates, element, ruler and keywords for every sign.</p>
           <a class="btn btn-gold" href="/downloads/kelora-zodiac-cheat-sheet-US-Letter.pdf" download aria-label="Download free, US Letter PDF: zodiac cheat sheet" data-goatcounter-click="download-zodiac-us-letter">
@@ -86,10 +86,35 @@
     </div>
   </section>
 
-  <section class="block" aria-labelledby="full">
+  <section class="block draws" aria-labelledby="draws">
     <div class="wrap">
-      <p class="eyebrow">The full deck</p>
-      <h2 id="full">Want all 78 cards?</h2>
+      <h2 id="draws">Draw your cards</h2>
+      <p class="intro">Two free readings, with the decks from our shop.</p>
+      <div class="cards">
+      <article class="panel panel-rose">
+        <img class="road" src="/assets/img/rose-road-row.webp" alt="Three Rose Road Lenormand cards side by side, Birds, House and Sun, with one road running through them" width="720" height="360" loading="lazy" decoding="async">
+        <div class="body">
+          <h3>Three cards, one road</h3>
+          <p>Draw three Lenormand cards and their pictures join up. Every card comes with a question to think about.</p>
+          <a class="btn btn-rose" href="/free-lenormand-reading/">Draw Lenormand cards</a>
+        </div>
+      </article>
+      <article class="panel panel-dusk">
+        <div class="two"><img src="/assets/cards/dusk-to-dawn/three-of-cups.webp" alt="Three of Cups from Dusk to Dawn Tarot" width="240" height="411" loading="lazy" decoding="async"><img src="/assets/cards/dusk-to-dawn/five-of-cups.webp" alt="Five of Cups from Dusk to Dawn Tarot" width="240" height="411" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <h3>Two cards, one sentence</h3>
+          <p>These two say: “You can be sad and still come to dinner.” Draw two and see what yours say.</p>
+          <a class="btn btn-gold" href="/free-tarot-reading/">Draw tarot cards</a>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="full" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">The full cheat sheet</p>
+      <h2 id="full">Want keywords for all 78 cards?</h2>
       <div class="feature">
         <img src="/assets/img/tarot-cheat-sheet.webp" alt="Cover image of the Tarot Cheat Sheet with all 78 cards" width="760" height="760" loading="lazy" decoding="async">
         <div>
@@ -132,6 +157,22 @@
       <h2 id="loved">From our shop</h2>
       <div class="cards">
       <article class="card">
+        <img src="/assets/img/rose-road-lenormand.webp" alt="Cover image of the Rose Road Lenormand printable deck" width="760" height="760" loading="lazy" decoding="async">
+        <div class="body">
+          <h3>Rose Road Lenormand</h3>
+          <p>However you lay them, the road never breaks. A 36-card deck to print at home, plus a second Man and a second Woman who face the other way.</p>
+          <a class="btn btn-navy" href="https://www.etsy.com/listing/4648504757?utm_source=kelorastudio_site" aria-label="Get it on Etsy: Rose Road Lenormand" data-goatcounter-click="etsy-rose-road-home">Get it on Etsy</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="/assets/img/dusk-to-dawn-tarot.webp" alt="Cover image of the Dusk to Dawn Tarot printable deck" width="760" height="760" loading="lazy" decoding="async">
+        <div class="body">
+          <h3>Dusk to Dawn Tarot</h3>
+          <p>The moon fills up from Ace to Ten. All 78 cards and their backs, in a PDF to print at home.</p>
+          <a class="btn btn-navy" href="https://www.etsy.com/listing/4648327771?utm_source=kelorastudio_site" aria-label="Get it on Etsy: Dusk to Dawn Tarot" data-goatcounter-click="etsy-dusk-to-dawn-home">Get it on Etsy</a>
+        </div>
+      </article>
+      <article class="card">
         <img src="/assets/img/tarot-read-together.webp" alt="Cover image of the Tarot, Read Together guide" width="760" height="760" loading="lazy" decoding="async">
         <div class="body">
           <h3>Tarot, Read Together</h3>
@@ -153,8 +194,8 @@
 
   <section class="block shop" aria-labelledby="shop">
     <div class="wrap">
-      <h2 id="shop">Printable references for tarot and astrology</h2>
-      <p>Every guide in the shop is an instant PDF download in A4 and US Letter, made to print at home.</p>
+      <h2 id="shop">Printable decks and guides for tarot and astrology</h2>
+      <p>Every guide and deck in the shop is an instant PDF download in A4 and US Letter, made to print at home.</p>
       <a class="btn btn-navy" href="https://www.etsy.com/shop/KeloraStudioDesigns?utm_source=kelorastudio_site" data-goatcounter-click="etsy-shop-home">Visit the shop on Etsy</a>
     </div>
   </section>
@@ -170,8 +211,9 @@
         <li><a href="https://www.instagram.com/kelorastudiodesigns/">Instagram</a></li>
       </ul>
     </nav>
-    <p>Kelora Studio makes printable tarot and astrology references, sold on Etsy.</p>
-    <p>The free cheat sheets were created with the help of AI tools and reviewed before publishing. Card images in the tarot sheet are from the 1909 Rider-Waite-Smith deck (public domain).</p>
+    <p>Kelora Studio makes printable card decks and references for tarot and astrology, sold on Etsy.</p>
+    <p>The free cheat sheets were created with the help of AI tools and reviewed before publishing. Card images in the free tarot sheet are from the 1909 Rider-Waite-Smith deck (public domain).</p>
+    <p>Our two decks, Rose Road Lenormand and Dusk to Dawn Tarot, have their own artwork, made with the help of AI tools.</p>
     <p>© 2026 Kelora Studio</p>
   </div>
 </footer>

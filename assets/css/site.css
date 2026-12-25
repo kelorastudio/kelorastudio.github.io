@@ -115,6 +115,21 @@ section.block { padding: 64px 0; }
 .shop .wrap { text-align: center; }
 .shop p { max-width: 46ch; margin: 14px auto 26px; color: var(--muted); }
 
+/* The two free readings, on the home page */
+.panel { border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; text-align: center; }
+.panel .body { padding: 22px 22px 28px; display: flex; flex-direction: column; align-items: center; flex: 1; }
+.panel h3 { font-size: 30px; }
+h1, h2, h3 { font-variant-numeric: lining-nums; }
+.panel p { margin: 8px 0 20px; font-size: 16px; max-width: 42ch; flex: 1; text-wrap: balance; }
+.panel-rose { background: #F8E1DC; color: var(--navy); padding-top: 26px; }
+.panel-rose .road { width: 100%; }
+.panel-rose .btn { background: #A8324C; color: #fff; min-height: 52px; }
+.panel-rose .btn:hover { background: #8E2840; }
+.panel-dusk { background: linear-gradient(#0D1430, #1B2A5A 60%, #4A3568); color: #FAF3DF; padding-top: 26px; }
+.panel-dusk p { color: #D9D3E6; }
+.two { display: flex; justify-content: center; gap: 8px; }
+.two img { width: min(150px, 38vw); border-radius: 6px; }
+
 /* Legal pages */
 .page { padding: 48px 0 72px; }
 .page .wrap > * { max-width: 680px; }
