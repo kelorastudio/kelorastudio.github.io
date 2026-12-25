@@ -41,10 +41,21 @@
   };
 
   const loaded = new Map();
+  let again = 0;
+  async function fetchPicture(src) {                      // 9 seconds at most: a picture stuck halfway must not freeze the button
+    const im = new Image(240, LEN ? 360 : 411);
+    im.decoding = 'sync';
+    im.src = src;
+    let clock;
+    try {
+      await Promise.race([im.decode(), new Promise((r, no) => { clock = setTimeout(no, 9000); })]);
+    } catch (e) { im.removeAttribute('src'); throw e || new Error('late'); } finally { clearTimeout(clock); }
+    return im;
+  }
   function load(src) {
-    if (!loaded.has(src)) {
-      const im = new Image(240, LEN ? 360 : 411), get = () => { im.decoding = 'sync'; im.src = src; return im.decode(); };
-      const p = get().catch(() => new Promise((r) => setTimeout(r, 600)).then(get)).then(() => im);   // one more try on a weak signal
+    if (!loaded.has(src)) {                               // on a weak signal, once more, and as a new request: the same address would join the stuck one
+      const more = () => fetchPicture(`${src}?${again += 1}`);
+      const p = (again ? more() : fetchPicture(src)).catch(() => new Promise((r) => setTimeout(r, 600)).then(more));
       p.catch(() => loaded.delete(src));
       loaded.set(src, p);
     }

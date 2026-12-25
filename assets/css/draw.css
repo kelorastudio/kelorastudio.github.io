@@ -94,7 +94,7 @@
 .names .suit { display: inline; font-size: 15px; }
 .last { padding: 40px 0 68px; }
 .last .feature { margin-top: 0; }
-.last .feature > * { min-width: 0; }
+.last .feature > * { min-width: 0; overflow-wrap: break-word; }
 .last .feature p { color: var(--muted); margin: 10px 0 20px; }
 .also { margin: 34px 0 0; }
 .also a { display: inline-flex; min-height: 48px; align-items: center; font-weight: 700; text-underline-offset: 4px; }
