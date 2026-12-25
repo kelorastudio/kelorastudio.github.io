@@ -87,7 +87,9 @@
   function measure() {                                    // whole device pixels: a third of a pixel is what leaves a hairline
     const dpr = window.devicePixelRatio || 1, wide = table.clientWidth;
     const most = table.classList.contains('nine') ? Math.min(172, (wide - 28) / 3, Math.max(96, (innerHeight - 170) / 4.5)) : Math.min(240, (wide - 28) / 3, Math.max(110, innerHeight * .41));
-    w = Math.floor(most * dpr) / dpr;
+    let px = Math.floor(most * dpr);
+    if ((Math.round(wide * dpr) - px) % 2) px -= 1;       // three cards, centered: the first one starts on a whole pixel too
+    w = px / dpr;
     table.style.setProperty('--w', w + 'px');
     if (table.querySelector('.apart')) spread();
   }
